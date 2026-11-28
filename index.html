@@ -267,18 +267,46 @@
 
         <div class="booking-layout">
           <form id="booking-form" class="booking-form-card" novalidate>
-            <div class="booking-step">
+            <div class="booking-stepper-wrap">
+              <div id="booking-stepper" class="booking-stepper" role="tablist" aria-label="Booking steps">
+                <button type="button" class="booking-step-pill is-active" data-step-target="1" aria-selected="true">
+                  <span class="booking-step-pill__num">1</span>
+                  <span>Services</span>
+                </button>
+                <button type="button" class="booking-step-pill" data-step-target="2" aria-selected="false">
+                  <span class="booking-step-pill__num">2</span>
+                  <span>Visit &amp; Time</span>
+                </button>
+                <button type="button" class="booking-step-pill" data-step-target="3" aria-selected="false">
+                  <span class="booking-step-pill__num">3</span>
+                  <span>Details</span>
+                </button>
+              </div>
+              <div class="booking-stepper-meta">
+                <span id="booking-step-count" class="booking-step-count">Step 1 of 3</span>
+                <span id="booking-mobile-pill" class="booking-mobile-pill tabular-nums">0 selected · R0</span>
+              </div>
+            </div>
+
+            <div class="booking-step is-active" data-booking-step="1">
               <h3 class="booking-step__title">1. Choose your service(s)</h3>
               <div id="booking-services-picker"></div>
+              <p id="step1-error" class="field__error" role="alert"></p>
+              <div class="booking-step__actions booking-step__actions--end">
+                <button id="booking-next-1" type="button" class="btn btn--primary booking-nav-btn">
+                  Continue
+                  <span aria-hidden="true">&#8594;</span>
+                </button>
+              </div>
             </div>
 
-            <div class="booking-step">
-              <h3 class="booking-step__title">2. Salon visit or house call</h3>
-              <div id="booking-visit-options" class="visit-type-grid" role="radiogroup" aria-label="Visit type and area"></div>
-            </div>
+            <div class="booking-step" data-booking-step="2" hidden>
+              <h3 class="booking-step__title">2. Visit, date &amp; time <span class="demo-stamp">Demo availability</span></h3>
+              <div class="booking-subblock">
+                <span class="field__label">Salon visit or house call</span>
+                <div id="booking-visit-options" class="visit-type-grid" role="radiogroup" aria-label="Visit type and area"></div>
+              </div>
 
-            <div class="booking-step">
-              <h3 class="booking-step__title">3. Date &amp; time <span class="demo-stamp">Demo availability</span></h3>
               <div class="form-grid-2">
                 <div class="field">
                   <label class="field__label" for="booking-date">Preferred date</label>
@@ -292,10 +320,21 @@
                   <div id="booking-time-slots" class="slots-grid" role="group" aria-label="Demo time slots"></div>
                 </div>
               </div>
+
+              <div class="booking-step__actions">
+                <button id="booking-back-2" type="button" class="btn btn--secondary booking-nav-btn">
+                  <span aria-hidden="true">&#8592;</span>
+                  Back
+                </button>
+                <button id="booking-next-2" type="button" class="btn btn--primary booking-nav-btn">
+                  Continue
+                  <span aria-hidden="true">&#8594;</span>
+                </button>
+              </div>
             </div>
 
-            <div class="booking-step">
-              <h3 class="booking-step__title">4. Your details</h3>
+            <div class="booking-step" data-booking-step="3" hidden>
+              <h3 class="booking-step__title">3. Your details</h3>
               <div class="form-grid-2">
                 <div class="field">
                   <label class="field__label" for="client-name">Your name</label>
@@ -314,13 +353,19 @@
                 <label class="field__label" for="client-notes">Notes (optional)</label>
                 <textarea id="client-notes" class="field__textarea" placeholder="Add colour ideas, nail art requests, or house-call street landmark"></textarea>
               </div>
+
+              <div id="booking-error-box" class="booking-state-box booking-state-box--error" role="alert" hidden></div>
+
+              <div class="booking-step__actions">
+                <button id="booking-back-3" type="button" class="btn btn--secondary booking-nav-btn">
+                  <span aria-hidden="true">&#8592;</span>
+                  Back
+                </button>
+                <button id="booking-submit-btn" type="submit" class="btn btn--primary booking-nav-btn booking-nav-btn--grow">
+                  Send booking on WhatsApp
+                </button>
+              </div>
             </div>
-
-            <div id="booking-error-box" class="booking-state-box booking-state-box--error" role="alert" hidden></div>
-
-            <button id="booking-submit-btn" type="submit" class="btn btn--primary" style="width: 100%;">
-              Send booking on WhatsApp
-            </button>
           </form>
 
           <aside class="booking-summary-card" aria-label="Booking estimate summary">

@@ -13,6 +13,8 @@
   const state = {
     activeFilter: 'all',
     showDemoHighlights: false,
+    bookingStep: 1,
+    activeServiceTab: 'mani-pedi',
     selectedServiceIds: [],
     visitType: 'salon',
     houseCallAreaId: C.houseCalls[0].id,
@@ -509,18 +511,122 @@
     }
   }
 
+  function buildServiceTabDefs() {
+    const byId = {};
+    for (let c = 0; c < C.serviceCategories.length; c++) {
+      byId[C.serviceCategories[c].id] = C.serviceCategories[c];
+    }
+    const nails = byId.nails;
+    const hair = byId.hair;
+    const brows = byId['brows-lashes'];
+    const makeup = byId.makeup;
+    const massage = byId.massage;
+
+    const tabs = [];
+    if (nails && nails.groups) {
+      const maniPediGroups = [];
+      const nailArtGroups = [];
+      for (let g = 0; g < nails.groups.length; g++) {
+        if (nails.groups[g].id === 'nail-art') {
+          nailArtGroups.push({ title: nails.title + ' — ' + nails.groups[g].name, items: nails.groups[g].items });
+        } else {
+          maniPediGroups.push({ title: nails.groups[g].name, items: nails.groups[g].items });
+        }
+      }
+      if (maniPediGroups.length > 0) {
+        tabs.push({ id: 'mani-pedi', label: 'Mani & Pedi', groups: maniPediGroups });
+      }
+      if (nailArtGroups.length > 0) {
+        tabs.push({ id: 'nail-art', label: 'Nail Art', groups: nailArtGroups });
+      }
+    }
+    if (hair && hair.groups) {
+      tabs.push({
+        id: 'hair',
+        label: 'Hair',
+        groups: hair.groups.map(function (grp) {
+          return { title: hair.title, items: grp.items };
+        })
+      });
+    }
+    const extraGroups = [];
+    [brows, makeup, massage].forEach(function (cat) {
+      if (!cat || !cat.groups) return;
+      for (let g = 0; g < cat.groups.length; g++) {
+        extraGroups.push({ title: cat.title, items: cat.groups[g].items });
+      }
+    });
+    if (extraGroups.length > 0) {
+      tabs.push({ id: 'beauty-spa', label: 'Brows & Beauty', groups: extraGroups });
+    }
+    return tabs;
+  }
+
   function renderBookingServicePicker() {
     const root = document.getElementById('booking-services-picker');
     if (!root) return;
     root.innerHTML = '';
 
-    for (let c = 0; c < C.serviceCategories.length; c++) {
-      const cat = C.serviceCategories[c];
-      for (let g = 0; g < cat.groups.length; g++) {
-        const grp = cat.groups[g];
+    const tabs = buildServiceTabDefs();
+    if (tabs.length === 0) return;
+
+    const validTab = tabs.some(function (t) { return t.id === state.activeServiceTab; });
+    if (!validTab) state.activeServiceTab = tabs[0].id;
+
+    const tabBar = el('div', {
+      className: 'booking-picker-tabs',
+      role: 'tablist',
+      'aria-label': 'Service categories'
+    });
+    const panelsWrap = el('div', { className: 'booking-picker-panels' });
+
+    for (let t = 0; t < tabs.length; t++) {
+      const tab = tabs[t];
+      const isTabActive = tab.id === state.activeServiceTab;
+
+      let selectedInTab = 0;
+      for (let g = 0; g < tab.groups.length; g++) {
+        const items = tab.groups[g].items;
+        for (let i = 0; i < items.length; i++) {
+          if (state.selectedServiceIds.indexOf(items[i].id) !== -1) {
+            selectedInTab += 1;
+          }
+        }
+      }
+
+      const tabBtn = el('button', {
+        type: 'button',
+        className: 'booking-picker-tab' + (isTabActive ? ' is-active' : ''),
+        role: 'tab',
+        'aria-selected': isTabActive ? 'true' : 'false',
+        'data-picker-tab': tab.id
+      }, [
+        el('span', { textContent: tab.label }),
+        selectedInTab > 0
+          ? el('span', { className: 'booking-picker-tab__count tabular-nums', textContent: String(selectedInTab) })
+          : null
+      ]);
+
+      tabBtn.addEventListener('click', (function (tabId) {
+        return function () {
+          state.activeServiceTab = tabId;
+          renderBookingServicePicker();
+        };
+      })(tab.id));
+
+      tabBar.appendChild(tabBtn);
+
+      const panel = el('div', {
+        className: 'booking-picker-panel' + (isTabActive ? ' is-active' : ''),
+        role: 'tabpanel',
+        'data-picker-panel': tab.id
+      });
+      if (!isTabActive) panel.hidden = true;
+
+      for (let g = 0; g < tab.groups.length; g++) {
+        const grp = tab.groups[g];
         const groupBox = el('div', { className: 'service-picker-group' });
-        const heading = cat.groups.length > 1 ? cat.title + ' — ' + grp.name : cat.title;
-        groupBox.appendChild(el('p', { className: 'service-picker-group__title', textContent: heading }));
+        groupBox.appendChild(el('p', { className: 'service-picker-group__title', textContent: grp.title }));
 
         const grid = el('div', { className: 'service-options-grid' });
         for (let i = 0; i < grp.items.length; i++) {
@@ -546,6 +652,8 @@
                 state.selectedServiceIds.splice(idx, 1);
               }
               state.submittedUrl = '';
+              const step1Err = document.getElementById('step1-error');
+              if (step1Err) step1Err.textContent = '';
               renderBookingServicePicker();
               renderBookingSummary();
             };
@@ -567,9 +675,14 @@
           grid.appendChild(label);
         }
         groupBox.appendChild(grid);
-        root.appendChild(groupBox);
+        panel.appendChild(groupBox);
       }
+
+      panelsWrap.appendChild(panel);
     }
+
+    root.appendChild(tabBar);
+    root.appendChild(panelsWrap);
   }
 
   function renderVisitOptions() {
@@ -700,10 +813,20 @@
       ]));
     }
 
+    let totalLabel;
     if (estimate.pricedItems.length === 0 && estimate.unpricedItems.length > 0 && estimate.houseCallFeeZar === 0) {
-      totalEl.textContent = 'Price on request';
+      totalLabel = 'Price on request';
     } else {
-      totalEl.textContent = 'R' + estimate.totalZar;
+      totalLabel = 'R' + estimate.totalZar;
+    }
+    totalEl.textContent = totalLabel;
+
+    const mobilePill = document.getElementById('booking-mobile-pill');
+    if (mobilePill) {
+      const count = state.selectedServiceIds.length;
+      const countWord = count === 1 ? '1 service' : count + ' services';
+      const shortTotal = totalLabel === 'Price on request' ? 'Quote' : totalLabel;
+      mobilePill.textContent = countWord + ' · ' + shortTotal;
     }
 
     if (unpricedEl) {
@@ -761,12 +884,56 @@
     }
   }
 
+  function setBookingStep(stepNumber, scrollIfOut) {
+    const nextStep = Math.max(1, Math.min(3, stepNumber));
+    state.bookingStep = nextStep;
+
+    const form = document.getElementById('booking-form');
+    if (!form) return;
+
+    const stepPanels = form.querySelectorAll('[data-booking-step]');
+    for (let i = 0; i < stepPanels.length; i++) {
+      const num = parseInt(stepPanels[i].getAttribute('data-booking-step'), 10);
+      const active = num === nextStep;
+      stepPanels[i].hidden = !active;
+      stepPanels[i].classList.toggle('is-active', active);
+    }
+
+    const pills = form.querySelectorAll('[data-step-target]');
+    for (let p = 0; p < pills.length; p++) {
+      const target = parseInt(pills[p].getAttribute('data-step-target'), 10);
+      const isActive = target === nextStep;
+      const isDone = target < nextStep;
+      pills[p].classList.toggle('is-active', isActive);
+      pills[p].classList.toggle('is-complete', isDone);
+      pills[p].setAttribute('aria-selected', isActive ? 'true' : 'false');
+    }
+
+    const countEl = document.getElementById('booking-step-count');
+    if (countEl) {
+      countEl.textContent = 'Step ' + nextStep + ' of 3';
+    }
+
+    if (typeof window.ScrollTrigger === 'function') {
+      window.ScrollTrigger.refresh();
+    }
+
+    if (scrollIfOut) {
+      const rect = form.getBoundingClientRect();
+      if (rect.top < 72 || rect.top > window.innerHeight - 120) {
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        form.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+      }
+    }
+  }
+
   function initBookingForm() {
     const form = document.getElementById('booking-form');
     const nameInput = document.getElementById('client-name');
     const phoneInput = document.getElementById('client-phone');
     const notesInput = document.getElementById('client-notes');
     const errorBox = document.getElementById('booking-error-box');
+    const step1Error = document.getElementById('step1-error');
     const nameError = document.getElementById('name-error');
     const phoneError = document.getElementById('phone-error');
     const dateError = document.getElementById('date-error');
@@ -777,6 +944,72 @@
 
     if (!form) return;
 
+    function validateStep1() {
+      if (step1Error) step1Error.textContent = '';
+      if (state.selectedServiceIds.length === 0) {
+        if (step1Error) step1Error.textContent = 'Please select at least one service to continue.';
+        return false;
+      }
+      return true;
+    }
+
+    function validateStep2() {
+      if (dateError) dateError.textContent = '';
+      if (!B.isDateSelectable(state.selectedDateIso, new Date(), C.contact.leadTimeDays)) {
+        if (dateError) dateError.textContent = 'Please choose a date at least 2 days from today.';
+        return false;
+      }
+      return true;
+    }
+
+    const next1Btn = document.getElementById('booking-next-1');
+    const back2Btn = document.getElementById('booking-back-2');
+    const next2Btn = document.getElementById('booking-next-2');
+    const back3Btn = document.getElementById('booking-back-3');
+
+    if (next1Btn) {
+      next1Btn.addEventListener('click', function () {
+        if (validateStep1()) setBookingStep(2, true);
+      });
+    }
+    if (back2Btn) {
+      back2Btn.addEventListener('click', function () {
+        setBookingStep(1, true);
+      });
+    }
+    if (next2Btn) {
+      next2Btn.addEventListener('click', function () {
+        if (validateStep2()) setBookingStep(3, true);
+      });
+    }
+    if (back3Btn) {
+      back3Btn.addEventListener('click', function () {
+        setBookingStep(2, true);
+      });
+    }
+
+    const stepPills = form.querySelectorAll('[data-step-target]');
+    for (let i = 0; i < stepPills.length; i++) {
+      stepPills[i].addEventListener('click', function () {
+        const target = parseInt(this.getAttribute('data-step-target'), 10);
+        if (target <= state.bookingStep) {
+          setBookingStep(target, false);
+          return;
+        }
+        if (!validateStep1()) {
+          setBookingStep(1, false);
+          return;
+        }
+        if (target >= 3 && !validateStep2()) {
+          setBookingStep(2, false);
+          return;
+        }
+        setBookingStep(target, false);
+      });
+    }
+
+    setBookingStep(1, false);
+
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       if (state.submitting) return;
@@ -786,6 +1019,8 @@
       state.notes = notesInput ? notesInput.value.trim() : '';
 
       const errors = [];
+      let errorStep = 3;
+      if (step1Error) step1Error.textContent = '';
       if (nameError) nameError.textContent = '';
       if (phoneError) phoneError.textContent = '';
       if (dateError) dateError.textContent = '';
@@ -795,7 +1030,15 @@
       }
 
       if (state.selectedServiceIds.length === 0) {
-        errors.push('Select at least one service from the menu above.');
+        if (step1Error) step1Error.textContent = 'Please select at least one service to continue.';
+        errors.push('Select at least one service from Step 1.');
+        errorStep = 1;
+      }
+
+      if (!B.isDateSelectable(state.selectedDateIso, new Date(), C.contact.leadTimeDays)) {
+        if (dateError) dateError.textContent = 'Please choose a date at least 2 days from today.';
+        errors.push('Date must be at least 2 days ahead.');
+        if (errorStep === 3) errorStep = 2;
       }
 
       if (!state.clientName || state.clientName.length < 2) {
@@ -809,13 +1052,9 @@
         errors.push(phoneCheck.error);
       }
 
-      if (!B.isDateSelectable(state.selectedDateIso, new Date(), C.contact.leadTimeDays)) {
-        if (dateError) dateError.textContent = 'Please choose a date at least 2 days from today.';
-        errors.push('Date must be at least 2 days ahead.');
-      }
-
       if (errors.length > 0) {
-        if (errorBox) {
+        setBookingStep(errorStep, true);
+        if (errorStep === 3 && errorBox) {
           errorBox.hidden = false;
           errorBox.textContent = errors[0];
         }

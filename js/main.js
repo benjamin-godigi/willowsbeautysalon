@@ -890,6 +890,24 @@
         });
       }
     }
+
+    const backToTopBtn = document.getElementById('back-to-top-btn');
+    if (backToTopBtn) {
+      const updateBackToTop = function () {
+        const y = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+        backToTopBtn.classList.toggle('is-visible', y > 180);
+      };
+      window.addEventListener('scroll', updateBackToTop, { passive: true });
+      updateBackToTop();
+
+      backToTopBtn.addEventListener('click', function () {
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({
+          top: 0,
+          behavior: prefersReduced ? 'auto' : 'smooth'
+        });
+      });
+    }
   }
 
   function initMotion() {

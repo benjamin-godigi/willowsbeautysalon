@@ -1,0 +1,74 @@
+:root {
+  /* Palette sampled from Willows shopfront mural (sign.jpg), price lists, & services card */
+  --color-blush-white: #FBF5F2;
+  --color-blush-soft: #F4E4DF;
+  --color-cream: #FAF7F2;
+  --color-sand: #DEC7A8;
+  --color-peach: #F1B89E;
+
+  --color-plum: #4A1838;
+  --color-plum-deep: #351028;
+  --color-plum-muted: #684259;
+
+  --color-pink-accent: #BD3462;
+  --color-pink-swoosh: #E46B92;
+  --color-red-polish: #BA2D36;
+
+  --color-emerald: #143C33;
+  --color-emerald-card: #1C4B40;
+  --color-leaf: #3F684C;
+  --color-ink: #1F191C;
+  --color-amber-warm: #C88A36;
+
+  --color-hairline: rgba(74, 24, 56, 0.14);
+  --color-hairline-strong: rgba(74, 24, 56, 0.28);
+  --color-hairline-light: rgba(250, 247, 242, 0.18);
+
+  --color-demo-bg: #FEF3C7;
+  --color-demo-ink: #78350F;
+  --color-demo-border: #B45309;
+
+  --color-success-bg: #E6F4EE;
+  --color-success-ink: #114232;
+  --color-error-bg: #FDECEC;
+  --color-error-ink: #8C1D24;
+
+  /* Typography */
+  --font-script: 'Alex Brush', 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Type Scale */
+  --text-hero: clamp(2.4rem, 4.3vw, 3.85rem);
+  --text-h2: clamp(1.85rem, 3vw, 2.65rem);
+  --text-h3: clamp(1.25rem, 1.8vw, 1.5rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-meta: 0.78rem;
+
+  /* Spacing & Layout */
+  --container-max: 1180px;
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4.5rem;
+  --space-2xl: 6rem;
+
+  /* Radii & Arch Motif */
+  --radius-arch: 999px 999px 14px 14px;
+  --radius-card: 12px;
+  --radius-btn: 8px;
+  --radius-input: 8px;
+  --radius-stamp: 4px;
+
+  /* Shadows */
+  --shadow-soft: 0 10px 30px -12px rgba(74, 24, 56, 0.12);
+  --shadow-float: 0 12px 28px -8px rgba(20, 60, 51, 0.34);
+
+  /* Motion */
+  --ease-atelier: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 160ms;
+  --dur-base: 260ms;
+  --dur-reveal: 540ms;
+}

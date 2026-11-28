@@ -1,0 +1,6 @@
+{
+  "name": "Willows Beauty Salon",
+  "description": "Concept preview website and 14-day social media pack for Willows Beauty Salon in Atlantis, Western Cape.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

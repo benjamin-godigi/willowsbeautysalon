@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Willows Beauty Salon | Nails, Hair, Brows &amp; Beauty in Atlantis</title>
+  <meta name="description" content="Willows Beauty Salon in Atlantis, Western Cape. Clear pricing from R10 to R200 for gel nails, rubber base, hair, brows, lashes, makeup, massage and house calls." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Willows Beauty Salon | Atlantis, Western Cape" />
+  <meta property="og:description" content="Gel nails, rubber base, hair, brows, lashes, makeup, massage &amp; Atlantis/Mamre house calls. Book 2 days ahead on WhatsApp 071 039 2095." />
+  <meta property="og:image" content="assets/og-share.svg" />
+  <meta property="og:site_name" content="Willows Beauty Salon" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Willows Beauty Salon | Atlantis, Western Cape" />
+  <meta name="twitter:description" content="Friendly, affordable studio beauty and mobile house calls in Atlantis &amp; Mamre. Book 2 days ahead on 071 039 2095." />
+  <meta name="twitter:image" content="assets/og-share.svg" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="vendor/flatpickr/flatpickr.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Verified-only BeautySalon Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BeautySalon",
+    "name": "Willows Beauty Salon",
+    "telephone": "+27710392095",
+    "priceRange": "R10 - R200",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Atlantis",
+      "addressRegion": "Western Cape",
+      "addressCountry": "ZA"
+    },
+    "areaServed": [
+      { "@type": "City", "name": "Atlantis" },
+      { "@type": "City", "name": "Mamre" }
+    ],
+    "makesOffer": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Gel hand" }, "price": "150", "priceCurrency": "ZAR" },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Rubber base overlay" }, "price": "200", "priceCurrency": "ZAR" },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Soft gel tip" }, "price": "200", "priceCurrency": "ZAR" },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Acrylic" }, "price": "200", "priceCurrency": "ZAR" },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Gel toes" }, "price": "100", "priceCurrency": "ZAR" },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Gel pedicure" }, "price": "200", "priceCurrency": "ZAR" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Concept preview notice bar -->
+  <div class="preview-bar" role="region" aria-label="Concept preview controls">
+    <div class="container preview-bar__inner">
+      <p class="preview-bar__text">Concept preview for <span data-brand-fullname>Willows Beauty Salon</span>. Items marked Demo are sample content.</p>
+      <div class="preview-bar__actions">
+        <button id="toggle-demo-btn" type="button" class="preview-bar__toggle" aria-pressed="false">Show demo content</button>
+        <a class="preview-bar__link" href="social/index.html">14-Day Social Pack</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky 3-Zone Header (Top Bar Contract) -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="#top" class="brand-mark" aria-label="Willows Beauty Salon home">
+        <span class="brand-logo-frame brand-logo-frame--header">
+          <img src="/assets/aistudio/logo_9928831a.png" alt="Willows Beauty Salon" class="brand-logo-img" />
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="site-nav__link" href="#services">Services</a>
+        <a class="site-nav__link" href="#prices">Prices</a>
+        <a class="site-nav__link" href="#house-calls">House Calls</a>
+        <a class="site-nav__link" href="#faq">FAQ</a>
+        <a class="site-nav__link" href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#booking" class="btn btn--primary btn--sm">Book now</a>
+        <button id="mobile-menu-btn" type="button" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <nav class="mobile-drawer__nav" aria-label="Mobile navigation">
+        <a class="mobile-drawer__link" href="#services">Services</a>
+        <a class="mobile-drawer__link" href="#prices">Prices</a>
+        <a class="mobile-drawer__link" href="#house-calls">House Calls</a>
+        <a class="mobile-drawer__link" href="#faq">FAQ</a>
+        <a class="mobile-drawer__link" href="#contact">Contact</a>
+        <a class="mobile-drawer__link" href="social/index.html">14-Day Social Pack</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero: Shopfront Two-Panel Arched-Window Aesthetic -->
+    <section id="top" class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow" data-content-status="VERIFIED">Atlantis, Western Cape · Appointments 2 days in advance</p>
+          <div class="hero__wordmark-lockup">
+            <h1 class="hero__headline" data-content-status="DRAFT COPY">Warm studio care for nails, hair, brows and beauty.</h1>
+          </div>
+          <p class="hero__subhead" data-content-status="DRAFT COPY">
+            Friendly, affordable treatments from R10 to R200 at <strong data-brand-fullname>Willows Beauty Salon</strong>, with salon visits in Atlantis and mobile house calls to Atlantis and Mamre.
+          </p>
+          <div class="hero__actions">
+            <a href="#booking" class="btn btn--primary">Book an appointment</a>
+            <a href="#prices" class="btn btn--secondary">View price menu</a>
+          </div>
+
+          <dl class="hero__facts">
+            <div data-content-status="VERIFIED">
+              <dt class="hero__fact-label">WhatsApp or call</dt>
+              <dd class="hero__fact-value tabular-nums"><a data-phone-href href="tel:+27710392095" data-phone-display>071 039 2095</a></dd>
+            </div>
+            <div data-content-status="VERIFIED">
+              <dt class="hero__fact-label">Booking notice</dt>
+              <dd class="hero__fact-value">2 days in advance</dd>
+            </div>
+            <div data-content-status="VERIFIED">
+              <dt class="hero__fact-label">House calls</dt>
+              <dd class="hero__fact-value">Atlantis · Mamre</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Two arched shopfront panels echoing sign.jpg + pricelist-nails.jpg / services.jpg -->
+        <div class="hero__panels" aria-label="Shopfront window motif showcase">
+          <div class="arch-panel arch-panel--sign" data-content-status="VERIFIED">
+            <div class="arch-panel__logo-wrap">
+              <span class="brand-logo-frame brand-logo-frame--hero-panel">
+                <img src="/assets/aistudio/logo_b27cb7d9.svg" alt="Willows Beauty Salon" class="brand-logo-img" />
+              </span>
+            </div>
+            <span class="arch-panel__divider" aria-hidden="true"></span>
+            <div class="arch-panel__info">
+              <a href="tel:+27710392095" class="arch-panel__phone-badge tabular-nums">071 039 2095</a>
+              <p class="arch-panel__notice">Appointments 2 days in advance</p>
+            </div>
+          </div>
+
+          <div class="arch-panel arch-panel--photo" data-content-status="VERIFIED">
+            <img src="/assets/aistudio/Mani_and_Padi_d7f1c6a6.jpg" alt="Mani &amp; Pedi, Lashes &amp; Brows shopfront panel illustration" class="arch-panel__photo" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="hairline-rule" />
+
+    <!-- Services Overview -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" data-content-status="VERIFIED">Services</p>
+          <h2 class="section-title" data-content-status="DRAFT COPY">Five beauty departments under one roof</h2>
+          <p class="section-lead" data-content-status="DRAFT COPY">Every service listed here comes directly from Willows Beauty Salon’s shopfront and studio cards. Lashes appear on the shopfront sign and are flagged to confirm.</p>
+        </div>
+        <div id="services-overview-grid" class="services-grid"></div>
+      </div>
+    </section>
+
+    <!-- Scannable Price Menu -->
+    <section id="prices" class="section section--soft">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" data-content-status="VERIFIED">Verified Price Menu</p>
+          <h2 class="section-title" data-content-status="DRAFT COPY">Clear prices from R10 to R200</h2>
+          <p class="section-lead" data-content-status="DRAFT COPY">Filter by treatment below. Any detail that was obscured or omitted on the original price sheets is clearly marked so nothing is guessed.</p>
+        </div>
+        <div id="menu-filter-bar" class="menu-filter-bar" role="group" aria-label="Filter price menu by category"></div>
+        <div id="price-menu-grid" class="price-menu-grid"></div>
+      </div>
+    </section>
+
+    <!-- How Booking Works + House Calls (Deep Emerald Anchor Section) -->
+    <section id="house-calls" class="section dark-section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" data-content-status="VERIFIED">How booking works &amp; mobile visits</p>
+          <h2 class="section-title" data-content-status="DRAFT COPY">Simple booking, two days in advance</h2>
+          <p class="section-lead" data-content-status="VERIFIED">Visit the studio in Atlantis or book a house call in Atlantis (R40) or Mamre (R60). Confirm everything directly on WhatsApp or phone.</p>
+        </div>
+
+        <div id="how-booking-steps" class="steps-grid"></div>
+
+        <div class="house-calls-band">
+          <div>
+            <p class="eyebrow" data-content-status="VERIFIED">Mobile Beauty Service</p>
+            <h3 class="section-title" data-content-status="DRAFT COPY">House calls in Atlantis &amp; Mamre</h3>
+            <p class="section-lead" data-content-status="VERIFIED">Prefer getting ready at home? Select House call in the booking builder below and the exact travel fee is added to your estimate automatically.</p>
+          </div>
+          <div id="house-calls-fees" class="house-calls-fees"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery (Demo) -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="meta-inline">
+            <span>Lookbook Preview</span>
+            <span aria-hidden="true">·</span>
+            <span class="demo-stamp">Demo</span>
+          </div>
+          <h2 class="section-title" data-content-status="DRAFT COPY">Studio lookbook frames</h2>
+          <p class="section-lead" data-content-status="DEMO">Sample botanical lookbook cards standing in until consented client photos are placed in assets/gallery/.</p>
+        </div>
+        <div id="gallery-track" class="gallery-track"></div>
+      </div>
+    </section>
+
+    <!-- About & Sample Testimonials -->
+    <section id="about" class="section section--cream">
+      <div class="container">
+        <div class="about-split">
+          <div class="section-header" style="margin-bottom: 0;">
+            <p class="eyebrow" data-content-status="VERIFIED">Atlantis, Western Cape</p>
+            <h2 class="section-title" data-content-status="VERIFIED">About Willows Beauty Salon</h2>
+            <p id="about-draft-copy" class="section-lead" data-content-status="DRAFT COPY"></p>
+          </div>
+          <div id="about-demo-story" class="about-story-box"></div>
+        </div>
+
+        <div id="testimonials-grid" class="testimonials-grid" aria-label="Sample client reviews"></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" data-content-status="DRAFT COPY">Questions &amp; Answers</p>
+          <h2 class="section-title" data-content-status="DRAFT COPY">Before you book</h2>
+          <p class="section-lead" data-content-status="DRAFT COPY">Booking notice, travel areas, and quotes are verified from salon materials. Policy answers marked Demo are sample placeholders to confirm with the owner.</p>
+        </div>
+        <div id="faq-list" class="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Booking Flow -->
+    <section id="booking" class="section section--soft">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" data-content-status="DRAFT COPY">Request an Appointment</p>
+          <h2 class="section-title" data-content-status="DRAFT COPY">Build your WhatsApp booking</h2>
+        </div>
+
+        <div class="booking-banner" role="note" data-content-status="DRAFT COPY">
+          Demo booking: your request opens WhatsApp, nothing is saved.
+        </div>
+
+        <div class="booking-layout">
+          <form id="booking-form" class="booking-form-card" novalidate>
+            <div class="booking-step">
+              <h3 class="booking-step__title">1. Choose your service(s)</h3>
+              <div id="booking-services-picker"></div>
+            </div>
+
+            <div class="booking-step">
+              <h3 class="booking-step__title">2. Salon visit or house call</h3>
+              <div id="booking-visit-options" class="visit-type-grid" role="radiogroup" aria-label="Visit type and area"></div>
+            </div>
+
+            <div class="booking-step">
+              <h3 class="booking-step__title">3. Date &amp; time <span class="demo-stamp">Demo availability</span></h3>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label class="field__label" for="booking-date">Preferred date</label>
+                  <input id="booking-date" class="field__input" type="date" required />
+                  <p class="field__hint">Earliest date is 2 days from today (appointments 2 days in advance).</p>
+                  <p id="date-error" class="field__error" role="alert"></p>
+                </div>
+
+                <div class="field" data-content-status="DEMO">
+                  <span class="field__label">Preferred time (24-hour · Demo availability)</span>
+                  <div id="booking-time-slots" class="slots-grid" role="group" aria-label="Demo time slots"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="booking-step">
+              <h3 class="booking-step__title">4. Your details</h3>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label class="field__label" for="client-name">Your name</label>
+                  <input id="client-name" class="field__input" type="text" autocomplete="name" placeholder="e.g. Chloe Daniels" required />
+                  <p id="name-error" class="field__error" role="alert"></p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="client-phone">WhatsApp or mobile number</label>
+                  <input id="client-phone" class="field__input" type="tel" autocomplete="tel" placeholder="e.g. 082 555 0142" required />
+                  <p class="field__hint">South African mobile format (06x, 07x, 08x or +27).</p>
+                  <p id="phone-error" class="field__error" role="alert"></p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="client-notes">Notes (optional)</label>
+                <textarea id="client-notes" class="field__textarea" placeholder="Add colour ideas, nail art requests, or house-call street landmark"></textarea>
+              </div>
+            </div>
+
+            <div id="booking-error-box" class="booking-state-box booking-state-box--error" role="alert" hidden></div>
+
+            <button id="booking-submit-btn" type="submit" class="btn btn--primary" style="width: 100%;">
+              Send booking on WhatsApp
+            </button>
+          </form>
+
+          <aside class="booking-summary-card" aria-label="Booking estimate summary">
+            <h3 class="booking-step__title">Live estimate</h3>
+            <p class="meta-inline" style="margin-bottom: 1rem;">Estimate only, confirmed on WhatsApp</p>
+
+            <div id="summary-empty-state" class="booking-state-box booking-state-box--empty">
+              Select one or more services on the left to build your WhatsApp booking summary.
+            </div>
+
+            <ul id="summary-items-list" class="price-list"></ul>
+
+            <p id="summary-unpriced-note" class="field__hint" style="margin-top: 0.75rem;" hidden></p>
+
+            <div class="summary-total-row">
+              <strong>Estimated total</strong>
+              <span id="summary-total-amount" class="summary-total-amount tabular-nums">R0</span>
+            </div>
+
+            <p id="summary-schedule-meta" class="field__hint" style="margin-top: 0.65rem;"></p>
+
+            <div id="booking-success-box" class="booking-state-box booking-state-box--success" style="margin-top: 1.25rem;" hidden>
+              <p><strong>Booking summary ready for WhatsApp</strong></p>
+              <pre id="booking-confirm-summary" style="white-space: pre-wrap; font-family: inherit; font-size: 0.82rem; margin: 0.65rem 0;"></pre>
+              <a id="booking-wa-link" class="btn btn--emerald btn--sm" href="#" target="_blank" rel="noopener noreferrer">Open WhatsApp (<span data-phone-display>071 039 2095</span>)</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit & Contact -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" data-content-status="VERIFIED">Visit &amp; Contact</p>
+          <h2 class="section-title" data-content-status="DRAFT COPY">Get in touch with Willows Beauty Salon</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card" data-content-status="VERIFIED">
+            <h3 class="menu-card__title">Verified contact details</h3>
+            <p><strong>Phone / WhatsApp:</strong> <a data-phone-href href="tel:+27710392095" data-phone-display>071 039 2095</a></p>
+            <p><strong>Booking rule:</strong> Appointments 2 days in advance</p>
+            <p><strong>Service area:</strong> Atlantis &amp; Mamre, Western Cape (house calls Atlantis R40, Mamre R60)</p>
+            <div>
+              <a data-wa-direct href="https://wa.me/27710392095" target="_blank" rel="noopener noreferrer" class="btn btn--accent">Message on WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="contact-card" data-content-status="DEMO">
+            <div class="meta-inline">
+              <h3 class="menu-card__title">Location &amp; opening hours</h3>
+              <span class="demo-stamp">Demo</span>
+            </div>
+            <p><strong>Address placeholder:</strong> <span id="demo-location-text"></span></p>
+            <ul id="demo-hours-list" class="price-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand-logo-plaque">
+          <span class="brand-logo-frame brand-logo-frame--footer">
+            <img src="/assets/aistudio/logo_9928831a.png" alt="Willows Beauty Salon" class="brand-logo-img" />
+          </span>
+        </div>
+        <p style="margin-top: 0.75rem; color: var(--color-sand);">Atlantis, Western Cape</p>
+        <p style="margin-top: 0.55rem;">WhatsApp or call: <strong data-phone-display>071 039 2095</strong></p>
+        <p style="margin-top: 0.75rem;"><a href="social/index.html" style="color: var(--color-sand);">Open 14-Day Social Media Content Pack &rarr;</a></p>
+        <p id="builder-credit" style="margin-top: 1.5rem; font-size: 0.8rem; opacity: 0.8;"></p>
+      </div>
+
+      <section class="about-preview-panel" aria-label="About this preview">
+        <h3 style="font-family: var(--font-display); font-size: 1.4rem; color: var(--color-sand);">About this preview</h3>
+        <ul id="about-preview-checklist" style="display: flex; flex-direction: column; gap: 0.55rem;"></ul>
+      </section>
+    </div>
+  </footer>
+
+  <!-- Mobile Floating WhatsApp CTA -->
+  <a class="floating-wa" data-wa-direct href="https://wa.me/27710392095" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp 071 039 2095">
+    <span>WhatsApp</span>
+    <span class="tabular-nums" data-phone-display>071 039 2095</span>
+  </a>
+
+  <!-- Classic vendored scripts (no ES module imports, works on file:// and static hosts) -->
+  <script defer src="vendor/gsap/gsap.min.js"></script>
+  <script defer src="vendor/gsap/ScrollTrigger.min.js"></script>
+  <script defer src="vendor/flatpickr/flatpickr.min.js"></script>
+  <script defer src="js/content.js"></script>
+  <script defer src="js/booking.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="UTF-8" />
+  <title>Willows Social Template Renderer</title>
+  <link rel="stylesheet" href="../css/fonts.css" />
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: transparent; overflow: hidden; }
+    #stage { position: relative; overflow: hidden; font-family: var(--font-sans); }
+    .safe-zone { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+    .sample-outside {
+      position: absolute;
+      bottom: 18px;
+      right: 22px;
+      background: #FEF3C7;
+      color: #78350F;
+      border: 2px solid #B45309;
+      border-radius: 6px;
+      padding: 6px 14px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      z-index: 20;
+    }
+    .arch-decor {
+      position: absolute;
+      inset: 44px;
+      border-radius: 999px 999px 28px 28px;
+      border: 2px solid currentColor;
+      opacity: 0.16;
+      pointer-events: none;
+    }
+    .theme-blush { background: linear-gradient(165deg, #FBF5F2 0%, #F4E4DF 72%, #F1B89E 140%); color: #4A1838; }
+    .theme-emerald { background: linear-gradient(170deg, #143C33 0%, #1C4B40 100%); color: #FAF7F2; }
+    .theme-plum { background: linear-gradient(165deg, #4A1838 0%, #351028 100%); color: #FAF7F2; }
+    .theme-ink-sunflower { background: #1F191C; color: #FAF7F2; }
+    .theme-charcoal-amber { background: #231E21; color: #FAF7F2; }
+    .tpl-wordmark { font-family: var(--font-script); font-size: 74px; line-height: 1; }
+    .tpl-logo-frame { position: relative; display: inline-block; overflow: hidden; aspect-ratio: 897 / 418; }
+    .tpl-logo-img { position: absolute; width: 114.2%; height: auto; max-width: none; left: 50%; top: 50%; transform: translate(-49.76%, -48.73%); }
+    .theme-emerald .tpl-logo-img,
+    .theme-plum .tpl-logo-img,
+    .theme-ink-sunflower .tpl-logo-img,
+    .theme-charcoal-amber .tpl-logo-img { filter: brightness(0) invert(0.97); }
+    .tpl-h1 { font-family: var(--font-display); font-weight: 600; line-height: 1.08; }
+    .tpl-row { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 0; border-bottom: 1px solid currentColor; border-bottom-color: rgba(255,255,255,0.18); font-size: 32px; }
+    .theme-blush .tpl-row { border-bottom-color: rgba(74,24,56,0.16); }
+    .tpl-price { font-family: var(--font-display); font-weight: 600; font-size: 40px; font-variant-numeric: tabular-nums; }
+    .tpl-cta { font-size: 26px; font-weight: 600; letter-spacing: 0.02em; }
+  </style>
+</head>
+<body>
+  <div id="stage"></div>
+  <script src="../js/content.js"></script>
+  <script>
+    (function () {
+      var C = window.WILLOWS_CONTENT;
+      var params = new URLSearchParams(window.location.search);
+      var tplId = params.get('id') || 'menu-nails';
+      var mode = params.get('mode') || 'example'; // 'background' (textless) | 'example'
+      var highlightId = params.get('highlight') || '';
+
+      var stage = document.getElementById('stage');
+
+      if (highlightId) {
+        var hl = C.socialPack.highlights.find(function (h) { return h.id === highlightId; }) || C.socialPack.highlights[0];
+        stage.style.width = '1080px';
+        stage.style.height = '1920px';
+        stage.className = 'theme-blush';
+        stage.innerHTML =
+          '<div class="arch-decor"></div>' +
+          '<div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:48px;">' +
+            '<div style="width:440px;height:440px;border-radius:50%;background:#143C33;border:8px solid #DEC7A8;display:grid;place-items:center;">' +
+              '<svg width="210" height="210" viewBox="0 0 64 64" fill="none" stroke="#FAF7F2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
+                '<circle cx="32" cy="32" r="22" stroke="#DEC7A8" stroke-dasharray="4 4"/>' +
+                '<path d="M22 34c4-8 16-8 20 0M26 24h12M32 18v28"/>' +
+              '</svg>' +
+            '</div>' +
+            (mode === 'example' ? '<p style="font-family:var(--font-display);font-size:68px;font-weight:600;color:#4A1838;">' + hl.label + '</p>' : '') +
+          '</div>';
+        return;
+      }
+
+      var tpl = C.socialPack.templates.find(function (t) { return t.id === tplId; }) || C.socialPack.templates[0];
+      var size = C.socialPack.sizes.find(function (s) { return s.id === tpl.format; }) || C.socialPack.sizes[0];
+
+      stage.style.width = size.width + 'px';
+      stage.style.height = size.height + 'px';
+      stage.className = 'theme-' + tpl.theme;
+
+      var pad = size.safeMargin;
+      var compact = size.height < 700;
+
+      // Botanical corner motif (always present even in textless background PNGs for Canva)
+      var motifSvg =
+        '<svg style="position:absolute;top:-20px;right:-20px;opacity:0.22;pointer-events:none;" width="' + (compact ? 220 : 380) + '" height="' + (compact ? 220 : 380) + '" viewBox="0 0 220 220" fill="none" stroke="currentColor" stroke-width="2">' +
+          '<circle cx="135" cy="85" r="26"/>' +
+          '<path d="M135 59 C129 30, 141 30, 135 59 M161 85 C190 79, 190 91, 161 85 M135 111 C141 140, 129 140, 135 111 M109 85 C80 91, 80 79, 109 85"/>' +
+          '<path d="M135 111 C128 158, 114 188, 92 212"/>' +
+          '<path d="M124 152 C94 144, 86 160, 118 170"/>' +
+        '</svg>';
+
+      var bodyHtml = '';
+      if (mode === 'example') {
+        var rowsHtml = '';
+        if (tplId === 'menu-nails') {
+          var nailIds = ['gel-hand', 'rubber-base-overlay', 'soft-gel-tip', 'acrylic', 'gel-toes', 'gel-pedicure'];
+          rowsHtml = nailIds.map(function (id) {
+            var f = C.findServiceById(id);
+            return '<div class="tpl-row"><span>' + f.item.name + '</span><span class="tpl-price">' + C.formatPriceById(id) + '</span></div>';
+          }).join('');
+        } else if (tplId === 'menu-hair') {
+          var hairIds = ['hair-short', 'hair-long', 'hair-xtralong', 'hair-pensioner'];
+          rowsHtml = hairIds.map(function (id) {
+            var f = C.findServiceById(id);
+            return '<div class="tpl-row"><span>' + f.item.name + '</span><span class="tpl-price">' + C.formatPriceById(id) + '</span></div>';
+          }).join('');
+        } else if (tplId === 'menu-nail-art') {
+          var artIds = ['art-french', 'art-other', 'art-charms', 'art-chrome'];
+          rowsHtml = artIds.map(function (id) {
+            var f = C.findServiceById(id);
+            return '<div class="tpl-row"><span>' + f.item.name + '</span><span class="tpl-price">' + C.formatPriceById(id) + '</span></div>';
+          }).join('');
+        } else if (tplId === 'promo-house-calls') {
+          rowsHtml = C.houseCalls.map(function (hc) {
+            return '<div class="tpl-row"><span>' + hc.area + ' call-out</span><span class="tpl-price">R' + hc.feeZar + '</span></div>';
+          }).join('');
+        } else {
+          rowsHtml = '<p style="font-size:' + (compact ? 22 : 34) + 'px;line-height:1.45;opacity:0.9;">' +
+            (tpl.containsDemo ? 'Sample editable studio layout — replace with your own photo and update text in Canva.' : 'Appointments 2 days in advance · Atlantis & Mamre · Clear local pricing.') +
+          '</p>';
+        }
+
+        bodyHtml =
+          '<div class="safe-zone" style="padding:' + pad.top + 'px ' + pad.right + 'px ' + pad.bottom + 'px ' + pad.left + 'px;">' +
+            '<div>' +
+              '<span class="tpl-logo-frame" style="width:' + (compact ? 176 : 290) + 'px;">' +
+                '<img src="/assets/aistudio/logo_9928831a.png" alt="Willows Beauty Salon" class="tpl-logo-img" />' +
+              '</span>' +
+              '<p style="font-size:' + (compact ? 13 : 20) + 'px;letter-spacing:0.18em;margin-top:6px;">ATLANTIS, WESTERN CAPE</p>' +
+            '</div>' +
+            '<div style="my:auto;">' +
+              '<h1 class="tpl-h1" style="font-size:' + (compact ? 38 : 66) + 'px;margin-bottom:' + (compact ? 12 : 28) + 'px;">' + tpl.name + '</h1>' +
+              rowsHtml +
+            '</div>' +
+            '<div class="tpl-cta" style="font-size:' + (compact ? 18 : 26) + 'px;">WhatsApp or call ' + C.contact.phoneDisplay + ' · Book 2 days ahead</div>' +
+          '</div>';
+      }
+
+      var sampleBadge = (mode === 'example' && tpl.containsDemo)
+        ? '<div class="sample-outside">Sample</div>'
+        : '';
+
+      stage.innerHTML = '<div class="arch-decor"></div>' + motifSvg + bodyHtml + sampleBadge;
+    })();
+  </script>
+</body>
+</html>

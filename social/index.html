@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>14-Day Social Media Content Pack | Willows Beauty Salon</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../css/fonts.css" />
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="social.css" />
+</head>
+<body>
+  <div class="preview-bar">
+    <div class="container preview-bar__inner">
+      <p class="preview-bar__text">Social Pack &amp; Canva Handoff Kit for Willows Beauty Salon. Reads live from <code>js/content.js</code>.</p>
+      <div class="preview-bar__actions">
+        <a class="preview-bar__link" href="../index.html"><- Back to Website Preview</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="../index.html" class="brand-mark" aria-label="Willows Beauty Salon home">
+        <span class="brand-logo-frame brand-logo-frame--header">
+          <img src="/assets/aistudio/logo_9928831a.png" alt="Willows Beauty Salon" class="brand-logo-img" />
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Social pack sections">
+        <a class="site-nav__link" href="#feed-grid">14-Day Grid</a>
+        <a class="site-nav__link" href="#templates">Templates</a>
+        <a class="site-nav__link" href="#calendar">Calendar</a>
+        <a class="site-nav__link" href="#reels">Reels</a>
+        <a class="site-nav__link" href="#canva-kit">Canva Kit</a>
+      </nav>
+      <div class="header-actions">
+        <a href="../index.html#booking" class="btn btn--primary btn--sm">Booking demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-block: 3rem 5rem;">
+    <div class="section-header">
+      <p class="eyebrow">Deliverable B · Instagram, Facebook &amp; WhatsApp Status</p>
+      <h1 class="hero__headline" style="max-width: 24ch;">14-Day Social Pack &amp; Canva Template Kit</h1>
+      <p class="section-lead">Every price across these templates, captions, reels, and calendar posts is pulled directly from <code>js/content.js</code>. Example renders with placeholder/demo copy carry a <strong>Sample</strong> mark outside the Canva safe zone.</p>
+    </div>
+
+    <section id="feed-grid" class="social-section">
+      <div class="social-section__head">
+        <div>
+          <h2 class="section-title">14-Day Cohesive Feed Grid</h2>
+          <p class="section-lead">Switch between finished example previews and textless Canva background frames.</p>
+        </div>
+        <div class="menu-filter-bar" style="margin:0;">
+          <button id="mode-example-btn" type="button" class="filter-tab" aria-pressed="true">Example renders</button>
+          <button id="mode-bg-btn" type="button" class="filter-tab" aria-pressed="false">Textless Canva backgrounds</button>
+        </div>
+      </div>
+      <div id="social-grid-cards" class="ig-feed-grid"></div>
+    </section>
+
+    <section id="templates" class="social-section">
+      <h2 class="section-title" style="margin-bottom: 1rem;">All 27 Templates &amp; 6 Highlight Covers</h2>
+      <div id="highlights-row" class="highlights-row"></div>
+      <div id="templates-spec-table" class="table-scroll"></div>
+    </section>
+
+    <section id="calendar" class="social-section">
+      <h2 class="section-title" style="margin-bottom: 1rem;">14-Day Content Calendar</h2>
+      <div id="calendar-table-wrap" class="table-scroll"></div>
+    </section>
+
+    <section id="reels" class="social-section">
+      <h2 class="section-title" style="margin-bottom: 1rem;">5 Phone-Shootable Reel Formats</h2>
+      <div id="reels-grid" class="services-grid"></div>
+    </section>
+
+    <section id="extras" class="social-section">
+      <h2 class="section-title" style="margin-bottom: 1rem;">Bios, WhatsApp Business Templates &amp; 40-Caption Bank</h2>
+      <div id="extras-wrap" class="contact-grid"></div>
+      <div class="menu-card" style="margin-top: 1.5rem;">
+        <h3 class="menu-card__title">40-Caption Bank</h3>
+        <ol id="caption-bank-list" class="caption-bank"></ol>
+      </div>
+    </section>
+
+    <section id="canva-kit" class="social-section">
+      <h2 class="section-title" style="margin-bottom: 1rem;">Canva Brand Kit &amp; Handoff Guide</h2>
+      <div id="canva-kit-wrap" class="contact-grid"></div>
+    </section>
+  </main>
+
+  <script src="../js/content.js"></script>
+  <script src="social.js"></script>
+</body>
+</html>

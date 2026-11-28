@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#FBF5F2"/>
+  <rect x="36" y="36" width="1128" height="558" rx="18" fill="none" stroke="#4A1838" stroke-opacity="0.16" stroke-width="2"/>
+  <!-- Left arched shopfront window panel -->
+  <path d="M96 540 L96 270 A170 170 0 0 1 436 270 L436 540 Z" fill="#143C33"/>
+  <path d="M116 520 L116 274 A150 150 0 0 1 416 274 L416 520 Z" fill="none" stroke="#DEC7A8" stroke-opacity="0.45" stroke-width="2"/>
+  <!-- Original botanical sunflower & willow-leaf line art -->
+  <g transform="translate(266 290)" stroke="#FAF7F2" fill="none" stroke-width="2.2" stroke-linecap="round">
+    <circle cx="0" cy="0" r="24"/>
+    <circle cx="0" cy="0" r="10" stroke="#DEC7A8"/>
+    <path d="M0 -24 C-6 -46, 6 -46, 0 -24 M17 -17 C32 -36, 40 -24, 17 -17 M24 0 C46 -6, 46 6, 24 0 M17 17 C40 24, 32 36, 17 17 M0 24 C6 46, -6 46, 0 24 M-17 17 C-32 36, -40 24, -17 17 M-24 0 C-46 6, -46 -6, -24 0 M-17 -17 C-40 -24, -32 -36, -17 -17"/>
+    <path d="M0 24 C-4 72, -10 112, -22 156" stroke="#DEC7A8"/>
+    <path d="M-8 78 C-34 68, -46 84, -14 96 M-12 114 C18 104, 28 122, -16 130"/>
+  </g>
+  <!-- Right editorial typography -->
+  <text x="510" y="210" font-family="Georgia, serif" font-size="22" letter-spacing="4" fill="#684259">ATLANTIS · WESTERN CAPE</text>
+  <text x="510" y="315" font-family="Georgia, serif" font-style="italic" font-size="112" font-weight="600" fill="#4A1838">Willows</text>
+  <text x="514" y="366" font-family="sans-serif" font-size="26" letter-spacing="5" fill="#4A1838">BEAUTY SALON</text>
+  <path d="M510 398 C590 388, 670 396, 740 384" fill="none" stroke="#E46B92" stroke-width="4" stroke-linecap="round"/>
+  <text x="510" y="454" font-family="sans-serif" font-size="26" fill="#1F191C">Nails · Hair · Brows &amp; Lashes · Makeup · Massage</text>
+  <text x="510" y="502" font-family="sans-serif" font-size="24" font-weight="600" fill="#BD3462">WhatsApp or call 071 039 2095 · Book 2 days ahead</text>
+</svg>
